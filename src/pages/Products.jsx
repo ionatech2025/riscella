@@ -35,7 +35,7 @@ const catalogueFiles = [
     title: 'Riscella Product Catalogue',
     description:
       'Explore Riscella Enterprises Limited’s laboratory products, chemicals, consumables, equipment, and scientific portfolios.',
-    file: 'Riscella Product Catalogue.pdf',
+    file: 'Riscella-Product-Catalogue.pdf',
     type: 'Product Catalogue',
     format: 'Interactive PDF',
     size: '3.0 MB',
@@ -48,7 +48,7 @@ const catalogueFiles = [
     title: 'Riscella Company Profile',
     description:
       'Learn about Riscella Enterprises Limited, its business capabilities, product portfolios, and commitment to serving laboratories and industries.',
-    file: 'Riscella Company Profile.pdf',
+    file: 'Riscella-Company-Profile.pdf',
     type: 'Company Profile',
     format: 'Print-Ready Company Profile',
     size: '7.9 MB',
@@ -58,17 +58,17 @@ const catalogueFiles = [
     note: 'Review our capabilities, supply model, and institutional procurement support.',
   },
   {
-    title: 'Industrial Safety & Protective Equipment',
+    title: 'Laboratory Consumables Catalogue',
     description:
-      'Medical-grade gloves, splash protection, respirators, cleanroom apparel, eye protection, and safety equipment reviewed for EN/CE-compliant applications.',
-    file: 'Riscella Product Catalogue.pdf',
-    type: 'Safety Equipment Guide',
-    format: 'Full Illustrated Guide',
-    size: '3.0 MB',
-    version: 'v2026.1',
-    action: 'Download Safety Guide (PDF)',
-    secondary: 'Request Wholesale Safety Pricing',
-    note: 'EN/CE compliance ratings should be confirmed against the exact manufacturer part number.',
+      'Laboratory consumables supplied for research, quality control, and routine laboratory work.',
+    file: 'RISCELLA CATALOGUE FOR LABORATORY CONSUMABLES.pdf',
+    type: 'Consumables Catalogue',
+    format: 'Illustrated PDF',
+    size: '1.5 MB',
+    version: 'Current',
+    action: 'Download Laboratory Consumables Catalogue (PDF)',
+    secondary: 'Request Pricing for this Line',
+    note: 'Quote the catalogue part numbers when you request pricing.',
   },
 ]
 

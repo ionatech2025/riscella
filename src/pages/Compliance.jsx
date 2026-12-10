@@ -33,8 +33,8 @@ export default function Compliance() {
               <h3>Documentation matters.</h3>
               <p>
                 Every chemical batch is supported by relevant quality
-                documentation such as Certificates of Analysis (CoA) and
-                Material Safety Data Sheets (MSDS), according to the product
+                documentation such as <strong>Certificates of Analysis (CoA)</strong> and <br />
+                <strong>Material Safety Data Sheets (MSDS)</strong>, according to the product
                 and applicable requirements.
               </p>
             </div>

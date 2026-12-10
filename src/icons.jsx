@@ -121,6 +121,12 @@ export function Icon({ name, size = 20 }) {
         <path d="m4 7 8 6 8-6" />
       </>
     ),
+    clock: (
+      <>
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M12 7.5V12l3 2" />
+      </>
+    ),
     phone: (
       <>
         <path d="M7 3h4l1.5 4-2.4 1.6a12 12 0 0 0 5.3 5.3L17 11.5 21 13v4a2 2 0 0 1-2.2 2A16 16 0 0 1 3 7.2 2 2 0 0 1 5 5" />

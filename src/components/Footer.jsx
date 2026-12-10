@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import riscellaLogo from '../assets/riscella-logo.webp'
-import { CONTACT, PHONES } from '../data'
+import { CONTACT, EMAILS, PHONES } from '../data'
 import { Icon } from '../icons'
 
 export default function Footer() {
@@ -27,24 +27,36 @@ export default function Footer() {
           <Link to="/products#catalogue-downloads">Catalogue downloads</Link>
         </nav>
 
-        <div className="footer-col">
+        <div className="footer-col footer-contacts">
           <h4>Quick contacts</h4>
-          {PHONES.map((p) => (
-            <a className="footer-contact-row" key={p} href={`tel:${p.replace(/\s/g, '')}`}>
-              <span className="footer-contact-icon"><Icon name="phone" size={16} /></span>
-              <span>{p}</span>
-            </a>
-          ))}
+          <div className="footer-contact-row">
+            <span className="footer-contact-icon"><Icon name="phone" size={16} /></span>
+            <span className="footer-contact-list">
+              {PHONES.map((phone) => (
+                <a key={phone} href={`tel:${phone.replace(/\s/g, '')}`}>{phone}</a>
+              ))}
+            </span>
+          </div>
           <a className="footer-contact-row" href="https://wa.me/256705728194" target="_blank" rel="noreferrer">
             <span className="footer-contact-icon"><Icon name="whatsapp" size={16} /></span>
             <span>WhatsApp</span>
           </a>
-          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-          <span className="footer-contact-row">
+          <div className="footer-contact-row">
+            <span className="footer-contact-icon"><Icon name="mail" size={16} /></span>
+            <span className="footer-contact-list">
+              {EMAILS.map((email) => (
+                <a key={email.address} href={`mailto:${email.address}`}>{email.address}</a>
+              ))}
+            </span>
+          </div>
+          <div className="footer-contact-row">
             <span className="footer-contact-icon"><Icon name="pin" size={16} /></span>
             <span>{CONTACT.address}</span>
-          </span>
-          <span>Working hours: Mon–Sat, 8:00AM–6:00PM (EAT)</span>
+          </div>
+          <div className="footer-contact-row">
+            <span className="footer-contact-icon"><Icon name="clock" size={16} /></span>
+            <span>Working hours: {CONTACT.hours}</span>
+          </div>
         </div>
       </div>
 

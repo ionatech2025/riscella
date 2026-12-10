@@ -1,34 +1,10 @@
 
 import { CATEGORIES, BRANDS } from '../data'
+import { BRAND_LOGOS } from '../brandLogos'
 import { Icon } from '../icons'
 import PageHero from '../components/PageHero'
 import { Link } from 'react-router-dom'
 import product3Img from '../assets/hero.jpg'
-import shimadzuLogo from '../assets/brand 1.jpg'
-import pallavLogo from '../assets/brand 2.jpg'
-import scharlabLogo from '../assets/brand 3.jpg'
-import machereyNagelLogo from '../assets/brand 4.jpg'
-import biobaseLogo from '../assets/brand 5.jpg'
-import qcilLogo from '../assets/brand 6.jpg'
-import kpiLogo from '../assets/brand 7.jpg'
-import merckLogo from '../assets/brand 8.jpg'
-import electrolabLogo from '../assets/brand 9.jpg'
-import lobaLogo from '../assets/brand 10.jpg'
-import reageconLogo from '../assets/brand 11.jpg'
-
-const brandLogos = [
-  { name: 'Merck', image: merckLogo },
-  { name: 'Reagecon', image: reageconLogo },
-  { name: 'Pallav', image: pallavLogo },
-  { name: 'Loba Chemie', image: lobaLogo },
-  { name: 'ELECTROLAB', image: electrolabLogo },
-  { name: 'KPI', image: kpiLogo },
-  { name: 'BIOBASE', image: biobaseLogo },
-  { name: 'Scharlab', image: scharlabLogo },
-  { name: 'Shimadzu', image: shimadzuLogo },
-  { name: 'Macherey-Nagel', image: machereyNagelLogo },
-  { name: 'QCIL', image: qcilLogo },
-]
 
 const catalogueFiles = [
   {
@@ -120,22 +96,16 @@ export default function Products() {
               </div>
             ))}
           </div>
-
-          <div className="note">
-            <strong>Custom formulations:</strong> Custom reagent formulations
-            can be prepared strictly according to your specific production
-            line Standard Operating Procedures (SOPs).
-          </div>
         </div>
       </section>
 
-      <section className="section">
+      <section className="section" id="supplier-brands">
         <div className="wrap">
           <p className="section-kicker">Global Portfolios</p>
-          <h2 className="heading-lg">Authorized brands &amp; global portfolios</h2>
+          <h2 className="heading-lg">Supplier Brands &amp; global portfolios</h2>
 
-          <div className="brand-logo-grid" aria-label="Authorized brand logos">
-            {brandLogos.map((brand) => (
+          <div className="brand-logo-grid" aria-label="Supplier Brands Logos">
+            {BRAND_LOGOS.map((brand) => (
               <div className="brand-logo-card" key={brand.name}>
                 <img src={brand.image} alt={`${brand.name} logo`} />
               </div>

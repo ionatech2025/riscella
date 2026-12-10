@@ -1,4 +1,4 @@
-import { CONTACT, PHONES, PROCUREMENT_FAQ } from '../data'
+import { CONTACT, EMAILS, PHONES, PROCUREMENT_FAQ } from '../data'
 import { Icon } from '../icons'
 import { Link } from 'react-router-dom'
 import QuoteForm from '../components/QuoteForm'
@@ -25,37 +25,48 @@ export default function Contact() {
               <p className="section-kicker">Riscella Enterprises Limited</p>
               <h2>Let’s discuss your laboratory supply requirements.</h2>
 
-              <div className="contact-item">
-                <Icon name="pin" />
-                <p>
-                  {CONTACT.address}
-                  <br />
-                  {CONTACT.poBox}
-                </p>
-              </div>
+              <div className="contact-details">
+                <div className="contact-item">
+                  <Icon name="pin" />
+                  <div className="contact-lines">
+                    {CONTACT.addressLines.map((line) => (
+                      <span key={line}>{line}</span>
+                    ))}
+                    <span>{CONTACT.poBox}</span>
+                  </div>
+                </div>
 
-              <div className="contact-item">
-                <Icon name="mail" />
-                <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-              </div>
+                <div className="contact-item">
+                  <Icon name="mail" />
+                  <div className="contact-lines">
+                    {EMAILS.map((email) => (
+                      <a className="contact-email" key={email.address} href={`mailto:${email.address}`}>
+                        <span>{email.label}</span>
+                        <span>
+                          {email.address.split('@')[0]}@<wbr />
+                          {email.address.split('@')[1]}
+                        </span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
 
-              <div className="contact-item">
-                <Icon name="phone" />
-                <div>
-                  {PHONES.map((phone) => (
-                    <div key={phone}>
-                      <a href={`tel:${phone.replace(/\s/g, '')}`}>
+                <div className="contact-item">
+                  <Icon name="phone" />
+                  <div className="contact-lines">
+                    {PHONES.map((phone) => (
+                      <a key={phone} href={`tel:${phone.replace(/\s/g, '')}`}>
                         {phone}
                       </a>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
               </div>
 
               <div className="contact-quick-links">
                 <div className="contact-quick-card whatsapp-card">
                   <span className="contact-card-tag">Fastest response</span>
-                  <h3>Chat on WhatsApp</h3>
+                  <h3><Icon name="whatsapp" size={18} /> Chat on WhatsApp</h3>
                   <p>Reach our team directly on 0705 728194.</p>
                   <a
                     className="btn btn-whatsapp"
@@ -79,11 +90,6 @@ export default function Contact() {
             </div>
 
             <div className="contact-form-panel" id="rfq">
-              <p className="section-kicker">Request a Quote</p>
-              <h2>Send your requirements</h2>
-              <p className="request-help-text">
-                Share your product needs and we’ll prepare the best sourcing option for you.
-              </p>
               <QuoteForm />
             </div>
           </div>

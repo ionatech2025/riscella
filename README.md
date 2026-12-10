@@ -47,17 +47,16 @@ The repository includes a `_redirects` file for hosts such as Netlify and a
 GitHub Pages `404.html` fallback. Other static hosts should configure their
 equivalent rewrite from the listed application routes to `index.html`.
 
-The RFQ form works without a form vendor by opening the visitor's email client.
-If the selected attachment should be uploaded automatically, set
-`VITE_RFQ_ENDPOINT` to a serverless or form-processing endpoint before building:
+The RFQ form sends through `submitRfq()`. Choose a provider with
+`VITE_RFQ_PROVIDER` before building. See `.env.example`.
 
-```powershell
-$env:VITE_RFQ_ENDPOINT = "https://your-form-endpoint.example/submit"
-npm run build
-```
+- `web3forms`: set `VITE_RFQ_ACCESS_KEY` to the public access key. The file is uploaded with the form.
+- `formspree`: set `VITE_RFQ_ENDPOINT` to the form URL, such as `https://formspree.io/f/your-id`.
+- `endpoint`: POST the same multipart form to another hosted form service that accepts a browser upload.
+- `netlify`: POST the form to Netlify Forms.
+- `mailto`: open the visitor's email app. This is the default when no provider is configured. A mail app cannot receive the selected file automatically.
 
-The endpoint must accept a `POST` multipart form request. Do not put private
-API keys in `VITE_` variables because Vite exposes them to the browser.
+These providers accept the submission directly from the browser. Do not put private API keys in `VITE_` variables because Vite exposes them to the browser.
 
 Product resources are served from `public/catalogues/`. Keep catalogue
 filenames free of trailing spaces so download URLs remain reliable across

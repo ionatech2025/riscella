@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { CONTACT } from '../data'
+import { useEffect, useRef, useState } from 'react'
+import { submitRfq } from '../rfq/submitRfq'
 
 const categories = [
   'Chemical Reagents & Media',
@@ -13,15 +13,19 @@ export default function QuoteForm() {
   const [submitError, setSubmitError] = useState('')
   const [fileName, setFileName] = useState('')
   const [submissionMessage, setSubmissionMessage] = useState('')
-  const [submissionTitle, setSubmissionTitle] = useState('RFQ received')
+  const [submissionTitle, setSubmissionTitle] = useState('Thank you')
+  const [submissionKicker, setSubmissionKicker] = useState('Request received')
+  const successRef = useRef(null)
+  const formRef = useRef(null)
+  const skipFormScroll = useRef(true)
 
   function onAttachmentChange(event) {
     const file = event.currentTarget.files?.[0]
     const allowedExtensions = /\.(pdf|xlsx|csv|docx)$/i
-    if (file && file.size > 10 * 1024 * 1024) {
+    if (file && file.size > 5 * 1024 * 1024) {
       event.currentTarget.value = ''
       setFileName('')
-      setSubmitError('Please choose an attachment smaller than 10MB.')
+      setSubmitError('Please choose an attachment smaller than 5MB.')
     } else if (file && !allowedExtensions.test(file.name)) {
       event.currentTarget.value = ''
       setFileName('')
@@ -37,91 +41,65 @@ export default function QuoteForm() {
     setSubmitError('')
 
     try {
-      const form = event.currentTarget
-      const endpoint = import.meta.env.VITE_RFQ_ENDPOINT
-
-      if (!endpoint) {
-        const isNetlify =
-          window.location.hostname !== 'localhost' &&
-          (window.location.hostname.endsWith('.netlify.app') ||
-            window.location.hostname === 'riscella.com' ||
-            window.location.hostname === 'www.riscella.com')
-
-        if (isNetlify) {
-          const response = await fetch('/', {
-            method: 'POST',
-            body: new FormData(form),
-          })
-          if (!response.ok) {
-            throw new Error(`RFQ submission failed with status ${response.status}`)
-          }
-          setSubmissionMessage(
-            'Thank you. Your request has been assigned to a technical procurement specialist. A formal quotation and lead-time analysis will be generated within 24 business hours.',
-          )
-          setSubmitted(true)
-          return
-        }
-
-        const values = new FormData(form)
-        const attachment = values.get('attachment')
-        const attachmentName =
-          attachment instanceof File && attachment.name
-            ? `\nAttachment selected: ${attachment.name} (please attach it to this email)`
-            : ''
-        const body = [
-          `Full name: ${values.get('name')}`,
-          `Company / institution: ${values.get('company')}`,
-          `Corporate email: ${values.get('email')}`,
-          `Industry / sector: ${values.get('sector')}`,
-          `Inventory categories: ${values.getAll('categories').join(', ') || 'Not specified'}`,
-          `Requested timeline: ${values.get('timeline')}`,
-          `Specialized handling: ${values.get('handling')}`,
-          `Payment terms: ${values.get('payment')}`,
-          '',
-          'Itemized requirements:',
-          values.get('requirements'),
-          attachmentName,
-        ].join('\n')
-
-        window.location.href =
-          `mailto:${CONTACT.email}?subject=${encodeURIComponent('B2B RFQ - Riscella Enterprises')}&body=${encodeURIComponent(body)}`
-        setSubmissionTitle('RFQ prepared')
-        setSubmissionMessage(
-          'Your email app is opening with your RFQ. If you selected a file, attach it to the email before sending.',
-        )
-        setSubmitted(true)
-        return
-      }
-
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        body: new FormData(form),
-      })
-
-      if (!response.ok) {
-        throw new Error(`RFQ submission failed with status ${response.status}`)
-      }
-
-      setSubmissionMessage(
-        'Thank you. Your request has been assigned to a technical procurement specialist. A formal quotation and lead-time analysis will be generated within 24 business hours.',
-      )
+      const result = await submitRfq(event.currentTarget)
+      setSubmissionKicker(result.kicker)
+      setSubmissionTitle(result.title)
+      setSubmissionMessage(result.message)
       setSubmitted(true)
     } catch (error) {
       console.error('Unable to submit RFQ form.', error)
-      setSubmitError('We could not submit your RFQ. Please email the technical desk or try again.')
+      setSubmitError(
+        error instanceof Error && error.message
+          ? error.message
+          : 'We could not submit your RFQ. Please email the technical desk or try again.',
+      )
     }
+  }
+
+  useEffect(() => {
+    if (submitted) {
+      skipFormScroll.current = false
+      successRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      successRef.current?.focus()
+      return
+    }
+    if (skipFormScroll.current) return
+    formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, [submitted])
+
+  function sendAnother() {
+    setFileName('')
+    setSubmitError('')
+    setSubmitted(false)
   }
 
   if (submitted) {
     return (
-      <div className="form-success" role="status">
+      <div className="form-success" ref={successRef} tabIndex={-1} role="status">
+        <div className="form-success-mark" aria-hidden="true">
+          <svg viewBox="0 0 52 52">
+            <circle className="form-success-ring" cx="26" cy="26" r="23" />
+            <path className="form-success-check" d="M15 27.5 22.5 35 37.5 18" />
+          </svg>
+        </div>
+        <p className="form-success-kicker">{submissionKicker}</p>
         <h3>{submissionTitle}</h3>
-        <p>{submissionMessage}</p>
+        <p className="form-success-copy">{submissionMessage}</p>
+        <button className="btn btn-teal" type="button" onClick={sendAnother}>
+          Send another RFQ
+        </button>
       </div>
     )
   }
 
   return (
+    <>
+    <div className="rfq-form-anchor" ref={formRef} />
+    <p className="section-kicker">Request a Quote</p>
+    <h2>Send your requirements</h2>
+    <p className="request-help-text">
+      Share your product needs and we’ll prepare the best sourcing option for you.
+    </p>
     <form
       className="form rfq-form"
       name="b2b-rfq"
@@ -186,7 +164,7 @@ export default function QuoteForm() {
           />
         </div>
         <div className="field-group">
-  <div className="upload-zone">
+  {/* <div className="upload-zone">
     <input
       id="rfq-attachment"
       name="attachment"
@@ -199,10 +177,10 @@ export default function QuoteForm() {
     <span className="upload-copy">
       <strong>{fileName || 'Drag & drop your procurement spreadsheet, RFQ or BOM here'}</strong>
       <small>
-        {fileName ? 'Click or drop to replace' : 'or click to browse · .pdf, .xlsx, .csv, .docx · max 10MB'}
+        {fileName ? 'Click or drop to replace' : 'or click to browse · .pdf, .xlsx, .csv, .docx · max 5MB'}
       </small>
     </span>
-  </div>
+  </div> */}
 </div>
       </fieldset>
 
@@ -236,5 +214,6 @@ export default function QuoteForm() {
       <button className="btn btn-teal" type="submit">Submit Official RFQ</button>
       {submitError ? <p className="form-status form-error" role="alert">{submitError}</p> : null}
     </form>
+    </>
   )
 }

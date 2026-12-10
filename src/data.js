@@ -7,13 +7,22 @@ export const NAV_LINKS = [
 ]
 
 
-export const PHONES = ['+256 705 728 194', '+256 779 062 019']
+export const PHONES = ['+256 705 728 194', '+256 779 062 019', '+256 756 890 931']
 
 export const CONTACT = {
   address: 'Sir Apollo Kaggwa Road, Wandegeya, Kampala, Uganda',
+  addressLines: ['Sir Apollo Kaggwa Road, Wandegeya', 'Kampala, Uganda'],
   poBox: 'P.O. Box 183428, Kampala',
   email: 'riscellaenterpriseslimited@gmail.com',
+  hours: 'Mon–Sat, 8:00AM–6:00PM (EAT)',
 }
+
+export const EMAILS = [
+  { label: 'Sales', address: 'sales@riscella.com' },
+  { label: 'Info', address: 'info@riscella.com' },
+  { label: 'Support', address: 'support@riscella.com' },
+  { label: 'General', address: CONTACT.email },
+]
 
 export const HOME_CATEGORIES = [
   {

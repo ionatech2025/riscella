@@ -4,12 +4,29 @@
     <meta charset="UTF-8" />
     <title>Riscella Enterprises Limited</title>
     <script>
-      const base = '/Riscella_Enterprises_Ltd'
-      const path = window.location.pathname
-      const route = path.startsWith(base) ? path.slice(base.length) || '/' : path
-      window.location.replace(
-        `${base}/index.html?redirect=${encodeURIComponent(route + window.location.search + window.location.hash)}`,
-      )
+      ;(function () {
+        var repo = '/Riscella_Enterprises_Ltd'
+        var path = window.location.pathname
+        var search = window.location.search
+        var hash = window.location.hash
+        var alreadyRedirecting =
+          /\/index\.html$/i.test(path) || /(?:^|[?&])redirect=/.test(search)
+
+        // The custom domain serves the site from /. A second pass through
+        // this file used to append the previous redirect query, which made
+        // the address grow until the browser returned URI_TOO_LONG.
+        if (alreadyRedirecting) {
+          window.location.replace('/' + hash)
+          return
+        }
+
+        var route = path
+        if (route === repo) route = '/'
+        else if (route.indexOf(repo + '/') === 0) route = route.slice(repo.length) || '/'
+        if (route.charAt(0) !== '/') route = '/' + route
+
+        window.location.replace('/index.html?redirect=' + encodeURIComponent(route + hash))
+      })()
     </script>
   </head>
   <body>Loading Riscella Enterprises Limited...</body>

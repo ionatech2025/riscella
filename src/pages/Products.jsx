@@ -1,6 +1,6 @@
 
-import { CATEGORIES, BRANDS } from '../data'
-import { BRAND_LOGOS } from '../brandLogos'
+import { CATEGORIES } from '../data'
+import { SUPPLIERS } from '../partners'
 import { Icon } from '../icons'
 import PageHero from '../components/PageHero'
 import { Link } from 'react-router-dom'
@@ -104,22 +104,27 @@ export default function Products() {
           <p className="section-kicker">Global Portfolios</p>
           <h2 className="heading-lg">Supplier Brands &amp; global portfolios</h2>
 
-          <div className="brand-logo-grid" aria-label="Supplier Brands Logos">
-            {BRAND_LOGOS.map((brand) => (
-              <div className="brand-logo-card" key={brand.name}>
-                <img src={brand.image} alt={`${brand.name} logo`} />
-              </div>
-            ))}
-          </div>
-
-          <div className="brand-cards">
-            {BRANDS.map((brand) => (
-              <article className="brand-card" key={brand.name}>
-                <h3>
-                  {brand.name} {brand.sub}
-                </h3>
-                <p>{brand.desc}</p>
-              </article>
+          <div className="supplier-grid" aria-label="Supplier brands">
+            {SUPPLIERS.map((brand) => (
+              <a
+                className="supplier-card"
+                key={brand.name}
+                href={brand.website}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div className={`supplier-card-logo${brand.logo ? '' : ' supplier-card-logo--wordmark'}`}>
+                  {brand.logo ? (
+                    <img src={brand.logo} alt={brand.name} />
+                  ) : (
+                    <span>{brand.name}</span>
+                  )}
+                </div>
+                <p>{brand.summary}</p>
+                <span className="supplier-card-site">
+                  {brand.website.replace(/^https?:\/\/(?:www\.)?/, '').replace(/\/$/, '')}
+                </span>
+              </a>
             ))}
           </div>
         </div>

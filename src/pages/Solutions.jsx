@@ -1,4 +1,5 @@
-import { CLIENTS, MARKET_SOLUTION_CARDS, SECTORS } from '../data'
+import { MARKET_SOLUTION_CARDS, SECTORS } from '../data'
+import { CLIENTS } from '../partners'
 import { Link } from 'react-router-dom'
 import { Icon } from '../icons'
 import PageHero from '../components/PageHero'
@@ -52,14 +53,18 @@ export default function Solutions() {
             across East Africa.
           </p>
 
-          <div className="clients">
+          <div className="client-portfolio">
             {CLIENTS.map((client) => (
-              <article className="client" key={client.name}>
-                <h4>
-                  <Icon name="building" size={18} />
-                  {client.name}
-                </h4>
-                <p>{client.detail}</p>
+              <article className="client-card" key={client.name}>
+                <div className="client-logo">
+                  {client.logo ? (
+                    <img src={client.logo} alt="" />
+                  ) : (
+                    <span className="client-mark" aria-hidden="true">{client.mark}</span>
+                  )}
+                </div>
+                <h3>{client.name}</h3>
+                <p className="client-testimonial">{client.testimonial}</p>
               </article>
             ))}
           </div>

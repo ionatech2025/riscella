@@ -105,46 +105,6 @@ export const CATEGORIES = [
   },
 ]
 
-export const BRANDS = [
-  {
-    name: 'MERCK',
-    className: 'logo-merck',
-    sub: '/ Sigma-Aldrich',
-    desc: 'Premium global standards for high-purity analytical reagents, HPLC solvents, reference materials, and life science research chemicals.',
-  },
-  {
-    name: 'Reagecon',
-    className: 'logo-reagecon',
-    sub: '',
-    desc: "The world's leading manufacturer of physical and chemical standards, certified reference materials (CRMs), and pH buffer solutions.",
-  },
-  {
-    name: 'Fisher Scientific',
-    className: 'logo-fisher',
-    sub: '',
-    mark: 'F',
-    desc: 'Trusted laboratory consumables, premium glassware, safety gear, and testing equipment built for heavy industrial usage.',
-  },
-  {
-    name: 'Loba Chemie',
-    className: 'logo-loba',
-    sub: '',
-    desc: 'Cost-effective, high-quality laboratory reagents, industrial fine chemicals, and staining solutions.',
-  },
-  {
-    name: 'Pallav',
-    className: 'logo-pallav',
-    sub: '',
-    desc: 'Comprehensive range of analytical reagents, biochemicals, and high-purity laboratory solvents.',
-  },
-  {
-    name: 'Actylis/Finar',
-    className: 'logo-actylis',
-    sub: '',
-    desc: 'Reliable manufacturing-grade raw materials, excipients, and customized chemical ingredients.',
-  },
-]
-
 export const VALUES = [
   {
     icon: 'award',
@@ -219,29 +179,6 @@ export const MARKET_SOLUTION_CARDS = [
     title: 'Higher Education & Academic Research',
     desc: 'Glassware, educational reagents, safety apparatus, storage cabinets, and routine consumables with flexible onboarding, split-shipment scheduling, and institutional PO compatibility.',
     action: 'Access Academic Procurement Portal',
-  },
-]
-
-export const CLIENTS = [
-  {
-    name: 'DEI Biopharma',
-    detail:
-      'Successfully integrated specialized analytical compounds and high-purity inputs into cutting-edge biological production pipelines, safeguarding early-stage testing accuracy and regulatory alignment.',
-  },
-  {
-    name: 'Quality Chemical Industries LTD (QCIL)',
-    detail:
-      'Delivered consistent, high-volume batches of internationally certified standards and reagents, directly supporting WHO-compliant manufacturing lines and eliminating batch rejection risks.',
-  },
-  {
-    name: 'KPI (1996) LTD',
-    detail:
-      'Maintained zero-downtime supply continuity for core testing chemistry and durable laboratory glassware, keeping essential regional pharmaceutical production lines operational.',
-  },
-  {
-    name: 'LABOPHAR Limited (Rwanda)',
-    detail:
-      'Demonstrated reliable cross-border logistics by navigating international regulatory clearances to deliver traceable pharmacopeia-grade laboratory assets directly to Rwanda.',
   },
 ]
 

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import heroLabImg from '../assets/hero-lab.jpg'
 import { ADVANTAGES, HOME_CATEGORIES } from '../data'
-import { BRAND_LOGOS } from '../brandLogos'
+import { SUPPLIERS } from '../partners'
 import { Icon } from '../icons'
 
 export default function Home() {
@@ -76,10 +76,17 @@ export default function Home() {
           <h2 className="section-title">Supplier Brands</h2>
 
           <div className="brand-logo-grid" aria-label="Supplier brand logos">
-            {BRAND_LOGOS.slice(0, 4).map((brand) => (
-              <div className="brand-logo-card" key={brand.name}>
-                <img src={brand.image} alt={`${brand.name} logo`} />
-              </div>
+            {SUPPLIERS.filter((brand) => brand.logo).slice(0, 4).map((brand) => (
+              <a
+                className="brand-logo-card"
+                key={brand.name}
+                href={brand.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${brand.name} website`}
+              >
+                <img src={brand.logo} alt="" />
+              </a>
             ))}
           </div>
 

@@ -371,12 +371,19 @@ a { color: inherit; }
 }
 
 .brand-logo-card {
+  display: block;
   height: 180px;
   overflow: hidden;
   border: 1px solid var(--riscella-line);
   border-radius: 12px;
   background: #fff;
   box-shadow: 0 8px 24px rgba(35, 36, 94, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+a.brand-logo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--riscella-shadow);
 }
 
 .brand-logo-card img {
@@ -385,6 +392,164 @@ a { color: inherit; }
   display: block;
   object-fit: cover;
   object-position: center;
+}
+
+.brand-logo-card--wordmark {
+  display: grid;
+  place-items: center;
+  padding: 24px 18px;
+  text-align: center;
+}
+
+.brand-logo-card--wordmark span {
+  color: var(--riscella-green-dark);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.supplier-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.supplier-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 14px 14px 16px;
+  border: 1px solid var(--riscella-line);
+  border-radius: 16px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(35, 36, 94, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.supplier-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--riscella-shadow);
+}
+
+.supplier-card-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 128px;
+  margin-bottom: 14px;
+  padding: 12px 16px;
+  border: 1px solid #ececf6;
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.supplier-card-logo img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.supplier-card-logo--wordmark span {
+  color: var(--riscella-green-dark);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+
+.supplier-card p {
+  flex: 1;
+  margin: 0 0 14px;
+  color: var(--riscella-muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.supplier-card-site {
+  color: var(--riscella-green);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.supplier-card:hover .supplier-card-site {
+  text-decoration: underline;
+}
+
+.client-portfolio {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 28px;
+}
+
+.client-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
+  padding: 18px 18px 24px;
+  background: #fff;
+  border: 1px solid var(--riscella-line);
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(35, 36, 94, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.client-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--riscella-shadow);
+}
+
+.client-logo {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 112px;
+  padding: 16px 20px;
+  border: 1px solid #ececf6;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fcfcff 0%, #f3f3fa 100%);
+}
+
+.client-logo img {
+  width: auto;
+  max-width: min(220px, 80%);
+  height: auto;
+  max-height: 74px;
+  object-fit: contain;
+}
+
+.client-mark {
+  color: var(--riscella-green);
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.client-card h3 {
+  margin: 0;
+  color: var(--riscella-ink);
+  font-size: 1.18rem;
+  line-height: 1.3;
+}
+
+.client-testimonial {
+  margin: 0;
+  color: var(--riscella-muted);
+  font-size: 0.98rem;
+  line-height: 1.65;
 }
 
 .brand-tile {
@@ -1208,6 +1373,7 @@ a { color: inherit; }
   .brand-cards,
   .sectors,
   .clients,
+  .client-portfolio,
   .reg-grid,
   .split,
   .vision-grid,
@@ -1849,6 +2015,7 @@ body {
   .brand-grid,
   .sectors,
   .clients,
+  .client-portfolio,
   .reg-grid,
   .adv-grid,
   .values,
@@ -2006,7 +2173,8 @@ svg {
 }
 
 @media (max-width: 760px) {
-  .brand-logo-grid {
+  .brand-logo-grid,
+  .supplier-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -2095,7 +2263,8 @@ svg {
 }
 
 @media (max-width: 420px) {
-  .brand-logo-grid {
+  .brand-logo-grid,
+  .supplier-grid {
     grid-template-columns: 1fr;
   }
 

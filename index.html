@@ -29,9 +29,21 @@
 </form>
     <div id="root"></div>
     <script>
-      const redirect = new URLSearchParams(window.location.search).get('redirect')
+      const params = new URLSearchParams(window.location.search)
+      let redirect = params.get('redirect')
       if (redirect) {
-        window.history.replaceState(null, '', `%BASE_URL%${redirect.replace(/^\/+/, '')}`)
+        const hashAt = redirect.indexOf('#')
+        const hash = hashAt >= 0 ? redirect.slice(hashAt) : ''
+        redirect = hashAt >= 0 ? redirect.slice(0, hashAt) : redirect
+        const repo = '/Riscella_Enterprises_Ltd'
+        if (redirect === repo || redirect.startsWith(`${repo}/`)) {
+          redirect = redirect.slice(repo.length) || '/'
+        }
+        redirect = redirect.replace(/\/index\.html$/i, '/') || '/'
+        if (!redirect.startsWith('/')) redirect = `/${redirect}`
+        const base = '%BASE_URL%'
+        const path = `${base}${redirect.replace(/^\/+/, '')}`.replace(/\/{2,}/g, '/')
+        window.history.replaceState(null, '', `${path}${hash}`)
       }
     </script>
     <script type="module" src="/src/main.jsx"></script>

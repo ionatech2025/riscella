@@ -4,7 +4,8 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   plugins: [react()],
-  base: process.env.GITHUB_ACTIONS
-    ? '/Riscella_Enterprises_Ltd/'
-    : '/',
+  // www.riscella.com serves this project from the domain root. A
+  // /Riscella_Enterprises_Ltd/ base makes inner-page refreshes 404 and
+  // the fallback redirect loop until the address is too long.
+  base: '/',
 })
